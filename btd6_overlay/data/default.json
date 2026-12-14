@@ -1,0 +1,795 @@
+{
+  "id": "default",
+  "name": "Default",
+  "game": "Bloons TD 6",
+  "description": "Standard rounds 1-140, used by every mode except Alternate Bloons Rounds.",
+  "source": {
+    "title": "BloonsWiki - JSON:Bloons TD 6/Rounds/DefaultRoundSet",
+    "url": "https://www.bloonswiki.com/JSON:Bloons_TD_6/Rounds/DefaultRoundSet",
+    "revision": 120299,
+    "revision_time": "2026-04-24T06:46:20Z",
+    "retrieved": "2026-12-13",
+    "license": "CC BY-NC-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  "rounds": [
+    {"round": 1, "groups": [
+      {"bloon": "Red", "count": 20, "start": 0.0, "duration": 17.5125}
+    ]},
+    {"round": 2, "groups": [
+      {"bloon": "Red", "count": 35, "start": 0.0, "duration": 19.0}
+    ]},
+    {"round": 3, "groups": [
+      {"bloon": "Red", "count": 10, "start": 0.0, "duration": 5.1},
+      {"bloon": "Blue", "count": 5, "start": 5.7, "duration": 2.248},
+      {"bloon": "Red", "count": 15, "start": 9.71, "duration": 7.0}
+    ]},
+    {"round": 4, "groups": [
+      {"bloon": "Red", "count": 25, "start": 0.0, "duration": 12.0},
+      {"bloon": "Blue", "count": 18, "start": 7.9, "duration": 2.5},
+      {"bloon": "Red", "count": 10, "start": 14.51, "duration": 2.8}
+    ]},
+    {"round": 5, "groups": [
+      {"bloon": "Blue", "count": 12, "start": 0.0, "duration": 5.13899},
+      {"bloon": "Red", "count": 5, "start": 5.7, "duration": 2.284},
+      {"bloon": "Blue", "count": 15, "start": 8.6, "duration": 7.9}
+    ]},
+    {"round": 6, "groups": [
+      {"bloon": "Green", "count": 4, "start": 0.0, "duration": 1.71},
+      {"bloon": "Red", "count": 15, "start": 5.33, "duration": 5.0},
+      {"bloon": "Blue", "count": 15, "start": 10.8, "duration": 7.9}
+    ]},
+    {"round": 7, "groups": [
+      {"bloon": "Blue", "count": 10, "start": 0.0, "duration": 5.13899},
+      {"bloon": "Green", "count": 5, "start": 5.7, "duration": 4.95},
+      {"bloon": "Red", "count": 20, "start": 11.812, "duration": 10.84},
+      {"bloon": "Blue", "count": 10, "start": 22.81, "duration": 3.991}
+    ]},
+    {"round": 8, "groups": [
+      {"bloon": "Blue", "count": 20, "start": 0.0, "duration": 10.84},
+      {"bloon": "Green", "count": 2, "start": 11.42, "duration": 0.57},
+      {"bloon": "Red", "count": 10, "start": 14.03, "duration": 1.97},
+      {"bloon": "Green", "count": 12, "start": 18.272, "duration": 10.6}
+    ]},
+    {"round": 9, "groups": [
+      {"bloon": "Green", "count": 30, "start": 0.0, "duration": 18.95}
+    ]},
+    {"round": 10, "groups": [
+      {"bloon": "Blue", "count": 60, "start": 0.0, "duration": 35.0},
+      {"bloon": "Blue", "count": 20, "start": 35.0, "duration": 9.0},
+      {"bloon": "Blue", "count": 22, "start": 44.0, "duration": 3.987}
+    ]},
+    {"round": 11, "groups": [
+      {"bloon": "Yellow", "count": 3, "start": 0.0, "duration": 1.0},
+      {"bloon": "Green", "count": 12, "start": 4.47, "duration": 6.281},
+      {"bloon": "Blue", "count": 10, "start": 10.87, "duration": 3.8},
+      {"bloon": "Red", "count": 10, "start": 14.59, "duration": 4.57}
+    ]},
+    {"round": 12, "groups": [
+      {"bloon": "Green", "count": 10, "start": 0.0, "duration": 5.13},
+      {"bloon": "Blue", "count": 15, "start": 5.7, "duration": 6.07},
+      {"bloon": "Yellow", "count": 5, "start": 14.27, "duration": 3.1166}
+    ]},
+    {"round": 13, "groups": [
+      {"bloon": "Blue", "count": 50, "start": 0.0, "duration": 30.0},
+      {"bloon": "Green", "count": 23, "start": 2.21, "duration": 30.0}
+    ]},
+    {"round": 14, "groups": [
+      {"bloon": "Red", "count": 18, "start": 0.0, "duration": 9.707},
+      {"bloon": "Blue", "count": 5, "start": 2.854, "duration": 1.11667},
+      {"bloon": "Green", "count": 5, "start": 5.70999, "duration": 1.116},
+      {"bloon": "Yellow", "count": 4, "start": 8.564, "duration": 0.95},
+      {"bloon": "Red", "count": 31, "start": 9.5, "duration": 17.13},
+      {"bloon": "Blue", "count": 10, "start": 15.96, "duration": 1.38},
+      {"bloon": "Green", "count": 5, "start": 19.8375, "duration": 1.3874},
+      {"bloon": "Yellow", "count": 5, "start": 23.708, "duration": 1.554}
+    ]},
+    {"round": 15, "groups": [
+      {"bloon": "Red", "count": 20, "start": 0.0, "duration": 25.0},
+      {"bloon": "Blue", "count": 15, "start": 2.78, "duration": 20.0},
+      {"bloon": "Green", "count": 12, "start": 5.68, "duration": 15.0},
+      {"bloon": "Yellow", "count": 10, "start": 8.87, "duration": 12.0},
+      {"bloon": "Pink", "count": 5, "start": 17.55, "duration": 3.0}
+    ]},
+    {"round": 16, "groups": [
+      {"bloon": "Green", "count": 20, "start": 0.0, "duration": 10.849},
+      {"bloon": "Green", "count": 20, "start": 0.2, "duration": 10.849},
+      {"bloon": "Yellow", "count": 8, "start": 14.59, "duration": 1.43333}
+    ]},
+    {"round": 17, "groups": [
+      {"bloon": "Yellow", "count": 12, "regrow": true, "start": 0.0, "duration": 5.0}
+    ]},
+    {"round": 18, "groups": [
+      {"bloon": "Green", "count": 60, "start": 0.0, "duration": 25.0},
+      {"bloon": "Green", "count": 20, "start": 25.0, "duration": 1.81667}
+    ]},
+    {"round": 19, "groups": [
+      {"bloon": "Green", "count": 10, "start": 0.0, "duration": 2.8875},
+      {"bloon": "Yellow", "count": 5, "regrow": true, "start": 2.855, "duration": 2.33333},
+      {"bloon": "Pink", "count": 15, "start": 5.95833, "duration": 7.61667},
+      {"bloon": "Yellow", "count": 4, "start": 13.47917, "duration": 2.284}
+    ]},
+    {"round": 20, "groups": [
+      {"bloon": "Black", "count": 6, "start": 0.0, "duration": 5.24583}
+    ]},
+    {"round": 21, "groups": [
+      {"bloon": "Yellow", "count": 40, "start": 0.09, "duration": 10.0},
+      {"bloon": "Pink", "count": 10, "start": 10.84, "duration": 5.139},
+      {"bloon": "Pink", "count": 4, "start": 16.68, "duration": 1.4375}
+    ]},
+    {"round": 22, "groups": [
+      {"bloon": "White", "count": 16, "start": 0.0, "duration": 8.0}
+    ]},
+    {"round": 23, "groups": [
+      {"bloon": "Black", "count": 7, "start": 0.0, "duration": 2.5},
+      {"bloon": "White", "count": 7, "start": 4.82, "duration": 2.0}
+    ]},
+    {"round": 24, "groups": [
+      {"bloon": "Green", "count": 1, "camo": true, "start": 0.0, "duration": 1.0},
+      {"bloon": "Blue", "count": 20, "start": 3.0, "duration": 6.0}
+    ]},
+    {"round": 25, "groups": [
+      {"bloon": "Yellow", "count": 25, "regrow": true, "start": 0.0, "duration": 14.0},
+      {"bloon": "Purple", "count": 10, "start": 17.14, "duration": 4.0}
+    ]},
+    {"round": 26, "groups": [
+      {"bloon": "Pink", "count": 23, "start": 0.0, "duration": 8.7},
+      {"bloon": "Zebra", "count": 4, "start": 11.08333, "duration": 3.426}
+    ]},
+    {"round": 27, "groups": [
+      {"bloon": "Red", "count": 100, "start": 0.02, "duration": 12.0},
+      {"bloon": "Blue", "count": 60, "start": 11.54, "duration": 8.0},
+      {"bloon": "Green", "count": 45, "start": 19.05, "duration": 7.34583},
+      {"bloon": "Yellow", "count": 45, "start": 26.53, "duration": 7.725}
+    ]},
+    {"round": 28, "groups": [
+      {"bloon": "Lead", "count": 6, "start": 0.0, "duration": 5.0}
+    ]},
+    {"round": 29, "groups": [
+      {"bloon": "Yellow", "count": 50, "start": 0.0, "duration": 11.0},
+      {"bloon": "Yellow", "count": 15, "regrow": true, "start": 12.75, "duration": 2.5}
+    ]},
+    {"round": 30, "groups": [
+      {"bloon": "Lead", "count": 9, "start": 0.0, "duration": 13.0701}
+    ]},
+    {"round": 31, "groups": [
+      {"bloon": "Black", "count": 8, "start": 0.0, "duration": 5.08529},
+      {"bloon": "White", "count": 8, "start": 0.35, "duration": 5.08529},
+      {"bloon": "Zebra", "count": 8, "start": 6.16, "duration": 5.08529},
+      {"bloon": "Zebra", "count": 2, "regrow": true, "start": 14.2, "duration": 1.713}
+    ]},
+    {"round": 32, "groups": [
+      {"bloon": "Black", "count": 15, "start": 0.0, "duration": 9.0},
+      {"bloon": "White", "count": 20, "start": 10.34, "duration": 11.0},
+      {"bloon": "Purple", "count": 10, "start": 21.96, "duration": 6.0}
+    ]},
+    {"round": 33, "groups": [
+      {"bloon": "Red", "count": 20, "camo": true, "start": 0.0, "duration": 5.0},
+      {"bloon": "Yellow", "count": 13, "camo": true, "start": 5.34, "duration": 20.0}
+    ]},
+    {"round": 34, "groups": [
+      {"bloon": "Yellow", "count": 160, "start": 0.0, "duration": 36.0},
+      {"bloon": "Zebra", "count": 6, "start": 8.62, "duration": 18.08333}
+    ]},
+    {"round": 35, "groups": [
+      {"bloon": "White", "count": 25, "start": 0.0, "duration": 10.03333},
+      {"bloon": "Rainbow", "count": 5, "start": 14.35417, "duration": 2.284},
+      {"bloon": "Pink", "count": 35, "start": 19.2125, "duration": 6.99583},
+      {"bloon": "Black", "count": 30, "start": 26.76, "duration": 6.99583}
+    ]},
+    {"round": 36, "groups": [
+      {"bloon": "Pink", "count": 40, "start": 0.0, "duration": 1.5125},
+      {"bloon": "Green", "count": 10, "camo": true, "regrow": true, "start": 4.01, "duration": 1.34583},
+      {"bloon": "Pink", "count": 40, "start": 8.49, "duration": 1.34583},
+      {"bloon": "Green", "count": 10, "camo": true, "regrow": true, "start": 12.67, "duration": 1.34583},
+      {"bloon": "Pink", "count": 60, "start": 16.99, "duration": 4.0}
+    ]},
+    {"round": 37, "groups": [
+      {"bloon": "Black", "count": 25, "start": 0.0, "duration": 10.849},
+      {"bloon": "White", "count": 25, "start": 11.42, "duration": 10.849},
+      {"bloon": "Lead", "count": 15, "start": 22.84, "duration": 7.994},
+      {"bloon": "Zebra", "count": 10, "start": 31.405, "duration": 5.139},
+      {"bloon": "White", "count": 7, "camo": true, "start": 41.91667, "duration": 1.59167}
+    ]},
+    {"round": 38, "groups": [
+      {"bloon": "White", "count": 17, "start": 0.0, "duration": 3.59583},
+      {"bloon": "Pink", "count": 42, "start": 2.0, "duration": 23.411},
+      {"bloon": "Lead", "count": 14, "start": 4.83333, "duration": 8.565},
+      {"bloon": "Zebra", "count": 10, "start": 12.0875, "duration": 6.281},
+      {"bloon": "Ceramic", "count": 2, "start": 27.06, "duration": 2.0}
+    ]},
+    {"round": 39, "groups": [
+      {"bloon": "Black", "count": 10, "start": 0.0, "duration": 5.139},
+      {"bloon": "White", "count": 10, "start": 5.71, "duration": 5.139},
+      {"bloon": "Zebra", "count": 20, "start": 12.79, "duration": 10.849},
+      {"bloon": "Rainbow", "count": 18, "start": 24.79, "duration": 9.707},
+      {"bloon": "Rainbow", "count": 2, "regrow": true, "start": 35.93, "duration": 2.0}
+    ]},
+    {"round": 40, "groups": [
+      {"bloon": "Moab", "count": 1, "start": 0.0, "duration": 1.0}
+    ]},
+    {"round": 41, "groups": [
+      {"bloon": "Black", "count": 60, "start": 0.0, "duration": 18.77083},
+      {"bloon": "Zebra", "count": 60, "start": 18.84583, "duration": 27.35833}
+    ]},
+    {"round": 42, "groups": [
+      {"bloon": "Rainbow", "count": 6, "regrow": true, "start": 0.0, "duration": 5.0},
+      {"bloon": "Rainbow", "count": 5, "camo": true, "start": 6.6, "duration": 5.0}
+    ]},
+    {"round": 43, "groups": [
+      {"bloon": "Rainbow", "count": 10, "start": 0.0, "duration": 5.139},
+      {"bloon": "Ceramic", "count": 7, "start": 3.55417, "duration": 5.71}
+    ]},
+    {"round": 44, "groups": [
+      {"bloon": "Zebra", "count": 10, "start": 0.0, "duration": 10.0},
+      {"bloon": "Zebra", "count": 10, "start": 9.91667, "duration": 7.0},
+      {"bloon": "Zebra", "count": 10, "start": 16.83333, "duration": 4.0},
+      {"bloon": "Zebra", "count": 10, "start": 20.75, "duration": 2.0},
+      {"bloon": "Zebra", "count": 10, "start": 22.66667, "duration": 1.0}
+    ]},
+    {"round": 45, "groups": [
+      {"bloon": "Rainbow", "count": 25, "start": 0.0, "duration": 13.704},
+      {"bloon": "Purple", "count": 10, "camo": true, "start": 14.35, "duration": 3.0},
+      {"bloon": "Pink", "count": 180, "start": 18.08, "duration": 35.0},
+      {"bloon": "Lead", "count": 4, "fortified": true, "start": 50.6, "duration": 2.5}
+    ]},
+    {"round": 46, "groups": [
+      {"bloon": "Ceramic", "count": 6, "fortified": true, "start": 0.0, "duration": 7.0}
+    ]},
+    {"round": 47, "groups": [
+      {"bloon": "Ceramic", "count": 12, "start": 0.0, "duration": 6.281},
+      {"bloon": "Pink", "count": 70, "camo": true, "start": 6.5, "duration": 18.14583}
+    ]},
+    {"round": 48, "groups": [
+      {"bloon": "Pink", "count": 40, "regrow": true, "start": 0.0, "duration": 15.0},
+      {"bloon": "Purple", "count": 30, "camo": true, "regrow": true, "start": 15.29, "duration": 15.0},
+      {"bloon": "Rainbow", "count": 40, "start": 30.54, "duration": 20.0},
+      {"bloon": "Ceramic", "count": 3, "fortified": true, "start": 51.72, "duration": 4.0}
+    ]},
+    {"round": 49, "groups": [
+      {"bloon": "Green", "count": 343, "start": 0.0, "duration": 50.0},
+      {"bloon": "Rainbow", "count": 10, "start": 4.0, "duration": 5.1389},
+      {"bloon": "Ceramic", "count": 18, "start": 15.5, "duration": 6.537},
+      {"bloon": "Zebra", "count": 20, "start": 29.275, "duration": 3.5125},
+      {"bloon": "Rainbow", "count": 10, "start": 40.1, "duration": 5.1389},
+      {"bloon": "Rainbow", "count": 10, "regrow": true, "start": 41.38, "duration": 5.1389}
+    ]},
+    {"round": 50, "groups": [
+      {"bloon": "Moab", "count": 1, "start": 0.0, "duration": 1.0},
+      {"bloon": "Lead", "count": 8, "fortified": true, "start": 3.06, "duration": 3.997},
+      {"bloon": "Red", "count": 20, "start": 9.887, "duration": 1.345},
+      {"bloon": "Ceramic", "count": 20, "start": 16.559, "duration": 10.849},
+      {"bloon": "Moab", "count": 1, "start": 27.9789, "duration": 1.0}
+    ]},
+    {"round": 51, "groups": [
+      {"bloon": "Ceramic", "count": 15, "camo": true, "start": 0.0, "duration": 18.0},
+      {"bloon": "Rainbow", "count": 10, "regrow": true, "start": 19.0, "duration": 5.13899}
+    ]},
+    {"round": 52, "groups": [
+      {"bloon": "Rainbow", "count": 25, "start": 0.0, "duration": 13.70399},
+      {"bloon": "Moab", "count": 1, "start": 14.2749, "duration": 1.0},
+      {"bloon": "Ceramic", "count": 5, "start": 14.84599, "duration": 2.2844},
+      {"bloon": "Moab", "count": 1, "start": 17.701, "duration": 1.0},
+      {"bloon": "Ceramic", "count": 5, "start": 18.272, "duration": 2.2839}
+    ]},
+    {"round": 53, "groups": [
+      {"bloon": "Pink", "count": 80, "camo": true, "start": 0.0, "duration": 35.0},
+      {"bloon": "Moab", "count": 1, "start": 19.61, "duration": 1.0},
+      {"bloon": "Moab", "count": 1, "start": 27.07, "duration": 1.0},
+      {"bloon": "Moab", "count": 1, "start": 31.08, "duration": 1.0}
+    ]},
+    {"round": 54, "groups": [
+      {"bloon": "Ceramic", "count": 35, "start": 0.0, "duration": 19.414},
+      {"bloon": "Moab", "count": 1, "start": 6.22917, "duration": 1.0},
+      {"bloon": "Moab", "count": 1, "start": 11.991, "duration": 1.0}
+    ]},
+    {"round": 55, "groups": [
+      {"bloon": "Ceramic", "count": 10, "start": 0.0, "duration": 1.16375},
+      {"bloon": "Ceramic", "count": 10, "start": 7.83333, "duration": 1.4708},
+      {"bloon": "Ceramic", "count": 10, "start": 14.416, "duration": 1.47083},
+      {"bloon": "Ceramic", "count": 15, "start": 22.1666, "duration": 0.90833},
+      {"bloon": "Moab", "count": 1, "start": 28.7833, "duration": 1.0}
+    ]},
+    {"round": 56, "groups": [
+      {"bloon": "Rainbow", "count": 40, "camo": true, "start": 0.0, "duration": 12.0},
+      {"bloon": "Moab", "count": 1, "start": 15.1791, "duration": 1.0}
+    ]},
+    {"round": 57, "groups": [
+      {"bloon": "Moab", "count": 2, "start": 0.0, "duration": 0.571},
+      {"bloon": "Rainbow", "count": 40, "start": 0.97, "duration": 25.25833},
+      {"bloon": "Moab", "count": 2, "start": 12.5619, "duration": 0.571}
+    ]},
+    {"round": 58, "groups": [
+      {"bloon": "Moab", "count": 5, "start": 0.0, "duration": 43.98333},
+      {"bloon": "Ceramic", "count": 15, "start": 0.0, "duration": 22.0},
+      {"bloon": "Ceramic", "count": 10, "fortified": true, "start": 23.53, "duration": 20.0}
+    ]},
+    {"round": 59, "groups": [
+      {"bloon": "Ceramic", "count": 20, "start": 0.0, "duration": 10.0},
+      {"bloon": "Lead", "count": 50, "camo": true, "start": 10.166, "duration": 7.45096},
+      {"bloon": "Ceramic", "count": 10, "regrow": true, "start": 18.16, "duration": 8.0}
+    ]},
+    {"round": 60, "groups": [
+      {"bloon": "Bfb", "count": 1, "start": 0.0, "duration": 1.0}
+    ]},
+    {"round": 61, "groups": [
+      {"bloon": "Zebra", "count": 150, "regrow": true, "start": 0.0, "duration": 20.0},
+      {"bloon": "Moab", "count": 5, "start": 1.91666, "duration": 14.03333}
+    ]},
+    {"round": 62, "groups": [
+      {"bloon": "Purple", "count": 250, "start": 0.0, "duration": 40.0},
+      {"bloon": "Moab", "count": 5, "start": 1.08333, "duration": 20.0},
+      {"bloon": "Moab", "count": 2, "fortified": true, "start": 32.14, "duration": 5.0},
+      {"bloon": "Rainbow", "count": 15, "camo": true, "regrow": true, "start": 40.3, "duration": 7.994}
+    ]},
+    {"round": 63, "groups": [
+      {"bloon": "Lead", "count": 75, "start": 0.0, "duration": 42.254},
+      {"bloon": "Ceramic", "count": 40, "start": 3.87916, "duration": 0.2},
+      {"bloon": "Ceramic", "count": 40, "start": 20.08333, "duration": 0.2},
+      {"bloon": "Ceramic", "count": 42, "start": 36.4166, "duration": 0.2}
+    ]},
+    {"round": 64, "groups": [
+      {"bloon": "Moab", "count": 6, "start": 0.0, "duration": 4.0},
+      {"bloon": "Moab", "count": 3, "fortified": true, "start": 5.53, "duration": 4.0}
+    ]},
+    {"round": 65, "groups": [
+      {"bloon": "Zebra", "count": 100, "start": 0.0, "duration": 32.35833},
+      {"bloon": "Rainbow", "count": 70, "start": 32.59583, "duration": 14.308},
+      {"bloon": "Ceramic", "count": 50, "start": 47.31666, "duration": 10.849},
+      {"bloon": "Moab", "count": 3, "start": 58.5666, "duration": 0.57},
+      {"bloon": "Bfb", "count": 2, "start": 60.0, "duration": 2.0}
+    ]},
+    {"round": 66, "groups": [
+      {"bloon": "Moab", "count": 2, "start": 0.0, "duration": 0.5},
+      {"bloon": "Moab", "count": 2, "start": 7.0, "duration": 0.5},
+      {"bloon": "Moab", "count": 4, "start": 13.91666, "duration": 1.0},
+      {"bloon": "Moab", "count": 3, "fortified": true, "start": 20.75, "duration": 2.0}
+    ]},
+    {"round": 67, "groups": [
+      {"bloon": "Moab", "count": 4, "start": 0.0, "duration": 2.284},
+      {"bloon": "Ceramic", "count": 13, "camo": true, "regrow": true, "fortified": true, "start": 9.09583, "duration": 7.994},
+      {"bloon": "Moab", "count": 4, "start": 24.15416, "duration": 2.2839}
+    ]},
+    {"round": 68, "groups": [
+      {"bloon": "Moab", "count": 4, "start": 0.0, "duration": 1.713},
+      {"bloon": "Bfb", "count": 1, "start": 7.44166, "duration": 1.0}
+    ]},
+    {"round": 69, "groups": [
+      {"bloon": "Lead", "count": 40, "fortified": true, "start": 0.0, "duration": 16.55899},
+      {"bloon": "Black", "count": 40, "regrow": true, "start": 5.46, "duration": 10.0},
+      {"bloon": "Ceramic", "count": 50, "start": 17.13, "duration": 25.0}
+    ]},
+    {"round": 70, "groups": [
+      {"bloon": "Rainbow", "count": 200, "start": 0.0, "duration": 40.0},
+      {"bloon": "White", "count": 120, "camo": true, "regrow": true, "start": 0.0, "duration": 38.0},
+      {"bloon": "Moab", "count": 4, "start": 40.0, "duration": 1.142}
+    ]},
+    {"round": 71, "groups": [
+      {"bloon": "Ceramic", "count": 30, "start": 0.0, "duration": 16.55},
+      {"bloon": "Moab", "count": 10, "start": 4.41666, "duration": 5.0}
+    ]},
+    {"round": 72, "groups": [
+      {"bloon": "Ceramic", "count": 38, "regrow": true, "start": 0.0, "duration": 21.698},
+      {"bloon": "Bfb", "count": 1, "start": 3.41666, "duration": 0.5},
+      {"bloon": "Bfb", "count": 1, "start": 16.11667, "duration": 0.5}
+    ]},
+    {"round": 73, "groups": [
+      {"bloon": "Moab", "count": 7, "start": 0.0, "duration": 2.284},
+      {"bloon": "Bfb", "count": 2, "start": 13.4, "duration": 3.0},
+      {"bloon": "Moab", "count": 1, "start": 26.3833, "duration": 0.571}
+    ]},
+    {"round": 74, "groups": [
+      {"bloon": "Ceramic", "count": 50, "start": 0.0, "duration": 20.0},
+      {"bloon": "Ceramic", "count": 25, "camo": true, "regrow": true, "fortified": true, "start": 21.14, "duration": 20.0},
+      {"bloon": "Bfb", "count": 1, "start": 43.93, "duration": 0.5},
+      {"bloon": "Ceramic", "count": 60, "fortified": true, "start": 54.86, "duration": 27.525}
+    ]},
+    {"round": 75, "groups": [
+      {"bloon": "Bfb", "count": 1, "start": 0.0, "duration": 0.1},
+      {"bloon": "Lead", "count": 14, "start": 0.571, "duration": 7.423},
+      {"bloon": "Moab", "count": 1, "fortified": true, "start": 8.72, "duration": 0.571},
+      {"bloon": "Bfb", "count": 3, "start": 9.70699, "duration": 0.1},
+      {"bloon": "Lead", "count": 14, "fortified": true, "start": 10.277, "duration": 7.423},
+      {"bloon": "Moab", "count": 2, "fortified": true, "start": 18.272, "duration": 3.0},
+      {"bloon": "Bfb", "count": 3, "start": 22.4875, "duration": 0.1}
+    ]},
+    {"round": 76, "groups": [
+      {"bloon": "Ceramic", "count": 60, "regrow": true, "start": 0.0, "duration": 1.777}
+    ]},
+    {"round": 77, "groups": [
+      {"bloon": "Moab", "count": 11, "start": 0.0, "duration": 58.92083},
+      {"bloon": "Bfb", "count": 5, "start": 26.66666, "duration": 4.55417}
+    ]},
+    {"round": 78, "groups": [
+      {"bloon": "Rainbow", "count": 150, "start": 0.0, "duration": 90.0},
+      {"bloon": "Ceramic", "count": 75, "start": 10.0, "duration": 1.1666},
+      {"bloon": "Bfb", "count": 1, "start": 44.08333, "duration": 1.713},
+      {"bloon": "Purple", "count": 80, "start": 64.4, "duration": 15.0},
+      {"bloon": "Ceramic", "count": 72, "camo": true, "start": 77.91666, "duration": 1.20417}
+    ]},
+    {"round": 79, "groups": [
+      {"bloon": "Rainbow", "count": 500, "regrow": true, "start": 0.0, "duration": 60.0},
+      {"bloon": "Bfb", "count": 4, "start": 3.16666, "duration": 35.0},
+      {"bloon": "Bfb", "count": 2, "fortified": true, "start": 47.22, "duration": 10.0}
+    ]},
+    {"round": 80, "groups": [
+      {"bloon": "Zomg", "count": 1, "start": 0.0, "duration": 2.0}
+    ]},
+    {"round": 81, "groups": [
+      {"bloon": "Bfb", "count": 9, "start": 0.0, "duration": 20.0},
+      {"bloon": "Bfb", "count": 8, "start": 21.47, "duration": 5.0}
+    ]},
+    {"round": 82, "groups": [
+      {"bloon": "Bfb", "count": 10, "start": 0.0, "duration": 20.0},
+      {"bloon": "Bfb", "count": 5, "fortified": true, "start": 21.68, "duration": 14.0}
+    ]},
+    {"round": 83, "groups": [
+      {"bloon": "Ceramic", "count": 40, "start": 0.0, "duration": 60.0},
+      {"bloon": "Ceramic", "count": 40, "regrow": true, "start": 0.1, "duration": 60.0},
+      {"bloon": "Ceramic", "count": 40, "fortified": true, "start": 0.2, "duration": 60.0},
+      {"bloon": "Moab", "count": 30, "start": 24.94, "duration": 10.0}
+    ]},
+    {"round": 84, "groups": [
+      {"bloon": "Moab", "count": 50, "start": 0.0, "duration": 25.0},
+      {"bloon": "Bfb", "count": 10, "start": 5.0, "duration": 20.0}
+    ]},
+    {"round": 85, "groups": [
+      {"bloon": "Zomg", "count": 2, "start": 0.0, "duration": 10.0}
+    ]},
+    {"round": 86, "groups": [
+      {"bloon": "Bfb", "count": 5, "fortified": true, "start": -0.15, "duration": 21.0}
+    ]},
+    {"round": 87, "groups": [
+      {"bloon": "Zomg", "count": 4, "start": 0.0, "duration": 10.0}
+    ]},
+    {"round": 88, "groups": [
+      {"bloon": "Bfb", "count": 8, "start": 0.0, "duration": 5.0},
+      {"bloon": "Moab", "count": 18, "start": 5.84, "duration": 5.0},
+      {"bloon": "Zomg", "count": 2, "start": 11.55, "duration": 3.0}
+    ]},
+    {"round": 89, "groups": [
+      {"bloon": "Moab", "count": 20, "fortified": true, "start": 0.0, "duration": 10.0},
+      {"bloon": "Bfb", "count": 8, "fortified": true, "start": 10.74, "duration": 10.0}
+    ]},
+    {"round": 90, "groups": [
+      {"bloon": "Lead", "count": 50, "camo": true, "regrow": true, "fortified": true, "start": 0.0, "duration": 10.0},
+      {"bloon": "Ddt", "count": 3, "camo": true, "start": 10.4, "duration": 1.5}
+    ]},
+    {"round": 91, "groups": [
+      {"bloon": "Ceramic", "count": 100, "fortified": true, "start": 0.0, "duration": 30.0},
+      {"bloon": "Bfb", "count": 20, "start": 7.38, "duration": 10.0}
+    ]},
+    {"round": 92, "groups": [
+      {"bloon": "Moab", "count": 50, "fortified": true, "start": 0.0, "duration": 35.0},
+      {"bloon": "Zomg", "count": 4, "start": 12.96, "duration": 6.0}
+    ]},
+    {"round": 93, "groups": [
+      {"bloon": "Bfb", "count": 10, "fortified": true, "start": 0.0, "duration": 20.0},
+      {"bloon": "Ddt", "count": 6, "camo": true, "start": 12.35, "duration": 2.0}
+    ]},
+    {"round": 94, "groups": [
+      {"bloon": "Bfb", "count": 25, "start": 0.0, "duration": 15.0},
+      {"bloon": "Zomg", "count": 6, "start": 1.61, "duration": 13.0}
+    ]},
+    {"round": 95, "groups": [
+      {"bloon": "Purple", "count": 500, "camo": true, "regrow": true, "start": 0.0, "duration": 30.0},
+      {"bloon": "Lead", "count": 250, "camo": true, "regrow": true, "fortified": true, "start": 0.0, "duration": 30.0},
+      {"bloon": "Moab", "count": 50, "fortified": true, "start": 30.81, "duration": 20.0},
+      {"bloon": "Ddt", "count": 30, "camo": true, "start": 30.81, "duration": 20.0}
+    ]},
+    {"round": 96, "groups": [
+      {"bloon": "Bfb", "count": 10, "start": 0.0, "duration": 5.0},
+      {"bloon": "Moab", "count": 20, "fortified": true, "start": 5.5, "duration": 5.0},
+      {"bloon": "Bfb", "count": 10, "start": 10.74, "duration": 5.0},
+      {"bloon": "Moab", "count": 20, "fortified": true, "start": 16.04, "duration": 5.0},
+      {"bloon": "Bfb", "count": 10, "start": 21.62, "duration": 5.0},
+      {"bloon": "Zomg", "count": 6, "start": 27.12, "duration": 5.0}
+    ]},
+    {"round": 97, "groups": [
+      {"bloon": "Zomg", "count": 2, "fortified": true, "start": 0.0, "duration": 5.0}
+    ]},
+    {"round": 98, "groups": [
+      {"bloon": "Bfb", "count": 30, "fortified": true, "start": 0.0, "duration": 30.0},
+      {"bloon": "Zomg", "count": 8, "start": 0.0, "duration": 5.0}
+    ]},
+    {"round": 99, "groups": [
+      {"bloon": "Moab", "count": 60, "start": 0.0, "duration": 12.0},
+      {"bloon": "Ddt", "count": 9, "camo": true, "fortified": true, "start": 6.51, "duration": 5.0}
+    ]},
+    {"round": 100, "groups": [
+      {"bloon": "Bad", "count": 1, "start": 0.0, "duration": 0.1}
+    ]},
+    {"round": 101, "groups": [
+      {"bloon": "Purple", "count": 250, "start": 0.0, "duration": 6.0},
+      {"bloon": "Moab", "count": 10, "fortified": true, "start": 5.0, "duration": 2.0},
+      {"bloon": "Ceramic", "count": 50, "fortified": true, "start": 7.0, "duration": 1.0},
+      {"bloon": "Purple", "count": 200, "start": 7.5, "duration": 2.0}
+    ]},
+    {"round": 102, "groups": [
+      {"bloon": "Zomg", "count": 1, "start": 0.0, "duration": 0.1},
+      {"bloon": "Zomg", "count": 1, "fortified": true, "start": 9.5, "duration": 0.1},
+      {"bloon": "Ddt", "count": 18, "camo": true, "start": 10.0, "duration": 31.0},
+      {"bloon": "Bfb", "count": 3, "start": 12.0, "duration": 0.5},
+      {"bloon": "Zomg", "count": 2, "fortified": true, "start": 19.0, "duration": 0.1},
+      {"bloon": "Ddt", "count": 12, "camo": true, "fortified": true, "start": 19.5, "duration": 27.0},
+      {"bloon": "Bfb", "count": 3, "fortified": true, "start": 21.5, "duration": 1.0}
+    ]},
+    {"round": 103, "groups": [
+      {"bloon": "Zomg", "count": 10, "fortified": true, "start": 0.0, "duration": 7.0},
+      {"bloon": "Moab", "count": 100, "start": 5.0, "duration": 10.0},
+      {"bloon": "Purple", "count": 64, "start": 6.0, "duration": 1.0},
+      {"bloon": "Moab", "count": 50, "fortified": true, "start": 6.5, "duration": 8.5},
+      {"bloon": "Purple", "count": 66, "start": 12.0, "duration": 1.0},
+      {"bloon": "Purple", "count": 68, "start": 18.0, "duration": 1.0}
+    ]},
+    {"round": 104, "groups": [
+      {"bloon": "Moab", "count": 150, "fortified": true, "start": 0.0, "duration": 22.0},
+      {"bloon": "Bfb", "count": 10, "start": 0.0, "duration": 15.0},
+      {"bloon": "Lead", "count": 100, "fortified": true, "start": 0.0, "duration": 2.5},
+      {"bloon": "Bfb", "count": 8, "start": 2.5, "duration": 11.75},
+      {"bloon": "Purple", "count": 100, "start": 2.5, "duration": 2.5},
+      {"bloon": "Bfb", "count": 7, "start": 5.0, "duration": 10.0},
+      {"bloon": "Ceramic", "count": 100, "start": 5.0, "duration": 2.5},
+      {"bloon": "Bfb", "count": 5, "fortified": true, "start": 7.5, "duration": 6.75},
+      {"bloon": "Lead", "count": 100, "fortified": true, "start": 7.5, "duration": 2.5},
+      {"bloon": "Bfb", "count": 4, "fortified": true, "start": 10.0, "duration": 5.0},
+      {"bloon": "Purple", "count": 100, "start": 10.0, "duration": 2.5},
+      {"bloon": "Bfb", "count": 5, "fortified": true, "start": 12.5, "duration": 2.5},
+      {"bloon": "Ceramic", "count": 100, "start": 12.5, "duration": 2.5},
+      {"bloon": "Moab", "count": 25, "start": 18.0, "duration": 4.0}
+    ]},
+    {"round": 105, "groups": [
+      {"bloon": "Ceramic", "count": 100, "start": 0.0, "duration": 4.0},
+      {"bloon": "Lead", "count": 25, "fortified": true, "start": 0.0, "duration": 9.0},
+      {"bloon": "Bfb", "count": 30, "start": 4.0, "duration": 3.0},
+      {"bloon": "Ceramic", "count": 300, "fortified": true, "start": 7.0, "duration": 2.0}
+    ]},
+    {"round": 106, "groups": [
+      {"bloon": "Ddt", "count": 21, "camo": true, "start": 0.0, "duration": 30.0},
+      {"bloon": "Ddt", "count": 18, "camo": true, "start": 5.0, "duration": 25.0},
+      {"bloon": "Ddt", "count": 15, "camo": true, "start": 10.0, "duration": 20.0},
+      {"bloon": "Ddt", "count": 12, "camo": true, "fortified": true, "start": 15.0, "duration": 15.0},
+      {"bloon": "Ddt", "count": 9, "camo": true, "fortified": true, "start": 20.0, "duration": 10.0},
+      {"bloon": "Ddt", "count": 6, "camo": true, "fortified": true, "start": 25.0, "duration": 5.0},
+      {"bloon": "Ddt", "count": 12, "camo": true, "start": 33.0, "duration": 0.5}
+    ]},
+    {"round": 107, "groups": [
+      {"bloon": "Ceramic", "count": 100, "fortified": true, "start": 0.0, "duration": 9.0},
+      {"bloon": "Purple", "count": 444, "camo": true, "start": 1.0, "duration": 9.0},
+      {"bloon": "Zomg", "count": 10, "fortified": true, "start": 2.0, "duration": 5.0}
+    ]},
+    {"round": 108, "groups": [
+      {"bloon": "Zomg", "count": 9, "start": 0.0, "duration": 15.0},
+      {"bloon": "Zomg", "count": 10, "fortified": true, "start": 14.0, "duration": 10.0}
+    ]},
+    {"round": 109, "groups": [
+      {"bloon": "Zomg", "count": 15, "start": 0.0, "duration": 18.0},
+      {"bloon": "Purple", "count": 15, "start": 0.0, "duration": 18.0},
+      {"bloon": "Bfb", "count": 15, "start": 0.0, "duration": 18.0},
+      {"bloon": "Moab", "count": 15, "fortified": true, "start": 0.0, "duration": 18.0},
+      {"bloon": "Bfb", "count": 15, "fortified": true, "start": 0.0, "duration": 18.0},
+      {"bloon": "Moab", "count": 15, "fortified": true, "start": 0.0, "duration": 18.0}
+    ]},
+    {"round": 110, "groups": [
+      {"bloon": "Bfb", "count": 25, "start": 0.0, "duration": 36.0},
+      {"bloon": "Ddt", "count": 9, "camo": true, "start": 0.0, "duration": 12.0},
+      {"bloon": "Ddt", "count": 9, "camo": true, "start": 12.0, "duration": 10.0},
+      {"bloon": "Ddt", "count": 6, "camo": true, "fortified": true, "start": 22.0, "duration": 8.0},
+      {"bloon": "Ddt", "count": 6, "camo": true, "fortified": true, "start": 30.0, "duration": 6.0}
+    ]},
+    {"round": 111, "groups": [
+      {"bloon": "Zomg", "count": 17, "start": 0.0, "duration": 13.0},
+      {"bloon": "Zomg", "count": 9, "fortified": true, "start": 7.0, "duration": 6.0},
+      {"bloon": "Zomg", "count": 5, "start": 16.5, "duration": 2.0}
+    ]},
+    {"round": 112, "groups": [
+      {"bloon": "Bfb", "count": 27, "fortified": true, "start": 0.0, "duration": 20.0},
+      {"bloon": "Ddt", "count": 21, "camo": true, "fortified": true, "start": 7.0, "duration": 13.0}
+    ]},
+    {"round": 113, "groups": [
+      {"bloon": "Moab", "count": 75, "fortified": true, "start": 0.0, "duration": 17.5},
+      {"bloon": "Bfb", "count": 15, "fortified": true, "start": 7.0, "duration": 14.0},
+      {"bloon": "Ceramic", "count": 42, "camo": true, "start": 14.0, "duration": 1.5},
+      {"bloon": "Ceramic", "count": 42, "fortified": true, "start": 20.0, "duration": 1.5}
+    ]},
+    {"round": 114, "groups": [
+      {"bloon": "Ddt", "count": 9, "camo": true, "start": 0.0, "duration": 30.0},
+      {"bloon": "Moab", "count": 36, "fortified": true, "start": 0.0, "duration": 10.0},
+      {"bloon": "Ddt", "count": 6, "camo": true, "fortified": true, "start": 2.5, "duration": 27.5},
+      {"bloon": "Moab", "count": 24, "start": 5.0, "duration": 10.0},
+      {"bloon": "Bfb", "count": 12, "start": 10.0, "duration": 10.0},
+      {"bloon": "Bfb", "count": 8, "fortified": true, "start": 15.0, "duration": 10.0},
+      {"bloon": "Zomg", "count": 5, "start": 20.0, "duration": 5.0},
+      {"bloon": "Zomg", "count": 3, "fortified": true, "start": 25.0, "duration": 5.0}
+    ]},
+    {"round": 115, "groups": [
+      {"bloon": "Ddt", "count": 9, "camo": true, "start": 0.0, "duration": 30.0},
+      {"bloon": "Zomg", "count": 3, "fortified": true, "start": 0.0, "duration": 5.0},
+      {"bloon": "Ddt", "count": 6, "camo": true, "fortified": true, "start": 2.5, "duration": 27.5},
+      {"bloon": "Bfb", "count": 8, "fortified": true, "start": 5.0, "duration": 10.0},
+      {"bloon": "Zomg", "count": 5, "start": 5.0, "duration": 5.0},
+      {"bloon": "Bfb", "count": 12, "start": 10.0, "duration": 10.0},
+      {"bloon": "Moab", "count": 24, "start": 15.0, "duration": 10.0},
+      {"bloon": "Moab", "count": 36, "fortified": true, "start": 20.0, "duration": 10.0}
+    ]},
+    {"round": 116, "groups": [
+      {"bloon": "Zomg", "count": 8, "fortified": true, "start": 0.0, "duration": 3.0},
+      {"bloon": "Bfb", "count": 18, "fortified": true, "start": 5.0, "duration": 10.0},
+      {"bloon": "Purple", "count": 100, "start": 5.0, "duration": 10.0},
+      {"bloon": "Purple", "count": 100, "start": 8.0, "duration": 7.0},
+      {"bloon": "Purple", "count": 200, "start": 11.0, "duration": 4.0}
+    ]},
+    {"round": 117, "groups": [
+      {"bloon": "Lead", "count": 250, "start": 0.0, "duration": 14.0},
+      {"bloon": "Ddt", "count": 27, "camo": true, "start": 3.0, "duration": 11.0},
+      {"bloon": "Ddt", "count": 18, "camo": true, "fortified": true, "start": 3.0, "duration": 11.0}
+    ]},
+    {"round": 118, "groups": [
+      {"bloon": "Zomg", "count": 12, "start": 0.0, "duration": 16.0},
+      {"bloon": "Ddt", "count": 30, "camo": true, "fortified": true, "start": 7.5, "duration": 7.0}
+    ]},
+    {"round": 119, "groups": [
+      {"bloon": "Bad", "count": 2, "start": 0.0, "duration": 10.0},
+      {"bloon": "Bad", "count": 1, "start": 25.0, "duration": 1.0}
+    ]},
+    {"round": 120, "groups": [
+      {"bloon": "Zomg", "count": 12, "start": 0.0, "duration": 45.0},
+      {"bloon": "Bfb", "count": 12, "start": 1.5, "duration": 45.0},
+      {"bloon": "Moab", "count": 24, "fortified": true, "start": 6.0, "duration": 45.0}
+    ]},
+    {"round": 121, "groups": [
+      {"bloon": "Bfb", "count": 14, "fortified": true, "start": 0.0, "duration": 5.0},
+      {"bloon": "Moab", "count": 28, "fortified": true, "start": 5.0, "duration": 5.0},
+      {"bloon": "Zomg", "count": 6, "fortified": true, "start": 10.0, "duration": 5.0}
+    ]},
+    {"round": 122, "groups": [
+      {"bloon": "Bfb", "count": 40, "start": 0.0, "duration": 0.2},
+      {"bloon": "Bfb", "count": 20, "fortified": true, "start": 0.1, "duration": 0.0},
+      {"bloon": "Lead", "count": 75, "fortified": true, "start": 5.0, "duration": 15.0},
+      {"bloon": "Lead", "count": 75, "fortified": true, "start": 5.0, "duration": 15.0},
+      {"bloon": "Lead", "count": 75, "fortified": true, "start": 5.0, "duration": 15.0}
+    ]},
+    {"round": 123, "groups": [
+      {"bloon": "Zomg", "count": 8, "fortified": true, "start": 0.0, "duration": 40.0},
+      {"bloon": "Moab", "count": 200, "start": 0.0, "duration": 40.0}
+    ]},
+    {"round": 124, "groups": [
+      {"bloon": "Bfb", "count": 75, "fortified": true, "start": 0.0, "duration": 30.0}
+    ]},
+    {"round": 125, "groups": [
+      {"bloon": "Zomg", "count": 6, "start": 0.0, "duration": 25.0},
+      {"bloon": "Zomg", "count": 5, "start": 5.0, "duration": 20.0},
+      {"bloon": "Bfb", "count": 12, "start": 5.0, "duration": 25.0},
+      {"bloon": "Bfb", "count": 10, "start": 9.55, "duration": 20.45},
+      {"bloon": "Zomg", "count": 4, "start": 10.0, "duration": 15.0},
+      {"bloon": "Bfb", "count": 8, "start": 14.1, "duration": 15.9},
+      {"bloon": "Moab", "count": 18, "start": 15.0, "duration": 25.0},
+      {"bloon": "Zomg", "count": 3, "start": 15.0, "duration": 10.0},
+      {"bloon": "Bfb", "count": 6, "start": 18.65, "duration": 11.35},
+      {"bloon": "Moab", "count": 15, "start": 19.42, "duration": 20.58},
+      {"bloon": "Zomg", "count": 2, "start": 20.0, "duration": 5.0},
+      {"bloon": "Bfb", "count": 4, "start": 23.2, "duration": 6.8},
+      {"bloon": "Moab", "count": 12, "start": 23.83, "duration": 16.17},
+      {"bloon": "Zomg", "count": 1, "start": 25.0, "duration": 1.0},
+      {"bloon": "Bfb", "count": 2, "start": 27.75, "duration": 2.25},
+      {"bloon": "Moab", "count": 9, "start": 28.25, "duration": 11.75},
+      {"bloon": "Moab", "count": 6, "start": 32.66, "duration": 7.33},
+      {"bloon": "Moab", "count": 3, "start": 37.08, "duration": 2.92}
+    ]},
+    {"round": 126, "groups": [
+      {"bloon": "Lead", "count": 1, "camo": true, "regrow": true, "fortified": true, "start": 0.0, "duration": 1.0},
+      {"bloon": "Ddt", "count": 99, "camo": true, "start": 6.0, "duration": 21.0}
+    ]},
+    {"round": 127, "groups": [
+      {"bloon": "Moab", "count": 48, "start": 0.0, "duration": 7.0},
+      {"bloon": "Bfb", "count": 24, "start": 5.0, "duration": 9.0}
+    ]},
+    {"round": 128, "groups": [
+      {"bloon": "Ddt", "count": 39, "camo": true, "fortified": true, "start": 0.0, "duration": 18.0},
+      {"bloon": "Ceramic", "count": 200, "camo": true, "fortified": true, "start": 9.0, "duration": 4.5},
+      {"bloon": "Bfb", "count": 30, "start": 10.0, "duration": 18.0}
+    ]},
+    {"round": 129, "groups": [
+      {"bloon": "Zomg", "count": 7, "fortified": true, "start": 0.0, "duration": 17.0},
+      {"bloon": "Lead", "count": 77, "camo": true, "fortified": true, "start": 4.0, "duration": 1.0},
+      {"bloon": "Purple", "count": 77, "camo": true, "start": 6.0, "duration": 1.0},
+      {"bloon": "Ceramic", "count": 77, "camo": true, "start": 8.0, "duration": 1.0},
+      {"bloon": "Zomg", "count": 7, "start": 10.0, "duration": 0.0},
+      {"bloon": "Ddt", "count": 9, "camo": true, "start": 17.0, "duration": 0.0},
+      {"bloon": "Ddt", "count": 3, "camo": true, "start": 21.0, "duration": 1.0},
+      {"bloon": "Ddt", "count": 3, "camo": true, "start": 24.0, "duration": 1.0},
+      {"bloon": "Ddt", "count": 3, "camo": true, "start": 27.0, "duration": 1.0}
+    ]},
+    {"round": 130, "groups": [
+      {"bloon": "Moab", "count": 12, "start": 0.0, "duration": 0.0},
+      {"bloon": "Ddt", "count": 27, "camo": true, "start": 4.0, "duration": 16.0},
+      {"bloon": "Moab", "count": 9, "fortified": true, "start": 4.0, "duration": 0.0},
+      {"bloon": "Moab", "count": 12, "start": 8.0, "duration": 0.0},
+      {"bloon": "Moab", "count": 9, "fortified": true, "start": 12.0, "duration": 0.0},
+      {"bloon": "Moab", "count": 12, "start": 16.0, "duration": 0.0},
+      {"bloon": "Ddt", "count": 9, "camo": true, "start": 20.0, "duration": 0.0},
+      {"bloon": "Moab", "count": 48, "start": 24.0, "duration": 16.0},
+      {"bloon": "Ddt", "count": 3, "camo": true, "fortified": true, "start": 24.0, "duration": 0.0},
+      {"bloon": "Ddt", "count": 6, "camo": true, "start": 28.0, "duration": 0.0},
+      {"bloon": "Ddt", "count": 3, "camo": true, "fortified": true, "start": 32.0, "duration": 0.0},
+      {"bloon": "Ddt", "count": 6, "camo": true, "start": 36.0, "duration": 0.0},
+      {"bloon": "Moab", "count": 48, "fortified": true, "start": 40.0, "duration": 0.0}
+    ]},
+    {"round": 131, "groups": [
+      {"bloon": "Zomg", "count": 18, "fortified": true, "start": 0.0, "duration": 39.0}
+    ]},
+    {"round": 132, "groups": [
+      {"bloon": "Zomg", "count": 5, "start": 0.0, "duration": 1.0},
+      {"bloon": "Zomg", "count": 4, "start": 5.0, "duration": 0.0},
+      {"bloon": "Zomg", "count": 3, "fortified": true, "start": 10.0, "duration": 1.0},
+      {"bloon": "Purple", "count": 100, "camo": true, "start": 15.0, "duration": 1.0},
+      {"bloon": "Zomg", "count": 5, "start": 25.0, "duration": 1.0},
+      {"bloon": "Zomg", "count": 4, "start": 30.0, "duration": 0.0},
+      {"bloon": "Zomg", "count": 3, "fortified": true, "start": 35.0, "duration": 1.0},
+      {"bloon": "Purple", "count": 100, "camo": true, "start": 40.0, "duration": 1.0}
+    ]},
+    {"round": 133, "groups": [
+      {"bloon": "Moab", "count": 6, "fortified": true, "start": 0.0, "duration": 1.0},
+      {"bloon": "Bfb", "count": 6, "fortified": true, "start": 0.0, "duration": 1.0},
+      {"bloon": "Zomg", "count": 2, "fortified": true, "start": 0.0, "duration": 1.0},
+      {"bloon": "Moab", "count": 6, "fortified": true, "start": 12.0, "duration": 1.0},
+      {"bloon": "Bfb", "count": 6, "fortified": true, "start": 12.0, "duration": 1.0},
+      {"bloon": "Zomg", "count": 2, "fortified": true, "start": 12.0, "duration": 1.0},
+      {"bloon": "Moab", "count": 9, "start": 24.0, "duration": 1.0},
+      {"bloon": "Bfb", "count": 9, "start": 24.0, "duration": 1.0},
+      {"bloon": "Zomg", "count": 3, "start": 24.0, "duration": 1.0},
+      {"bloon": "Moab", "count": 9, "start": 36.0, "duration": 1.0},
+      {"bloon": "Bfb", "count": 9, "start": 36.0, "duration": 1.0},
+      {"bloon": "Zomg", "count": 3, "start": 36.0, "duration": 1.0},
+      {"bloon": "Moab", "count": 9, "start": 42.0, "duration": 1.0},
+      {"bloon": "Bfb", "count": 9, "start": 42.0, "duration": 1.0},
+      {"bloon": "Zomg", "count": 3, "start": 42.0, "duration": 1.0}
+    ]},
+    {"round": 134, "groups": [
+      {"bloon": "Bfb", "count": 12, "fortified": true, "start": 0.0, "duration": 24.0},
+      {"bloon": "Bfb", "count": 10, "start": 4.36, "duration": 19.64},
+      {"bloon": "Bfb", "count": 8, "start": 8.74, "duration": 15.26},
+      {"bloon": "Bfb", "count": 6, "start": 13.1, "duration": 10.9},
+      {"bloon": "Bfb", "count": 4, "start": 17.46, "duration": 6.55}
+    ]},
+    {"round": 135, "groups": [
+      {"bloon": "Zomg", "count": 7, "fortified": true, "start": 0.0, "duration": 24.0},
+      {"bloon": "Zomg", "count": 7, "fortified": true, "start": 0.0, "duration": 24.0},
+      {"bloon": "Ddt", "count": 7, "camo": true, "fortified": true, "start": 0.0, "duration": 24.0},
+      {"bloon": "Ddt", "count": 7, "camo": true, "fortified": true, "start": 0.0, "duration": 24.0},
+      {"bloon": "Ddt", "count": 7, "camo": true, "fortified": true, "start": 0.0, "duration": 24.0}
+    ]},
+    {"round": 136, "groups": [
+      {"bloon": "Moab", "count": 96, "fortified": true, "start": 0.0, "duration": 45.0},
+      {"bloon": "Bfb", "count": 24, "start": 0.0, "duration": 45.0}
+    ]},
+    {"round": 137, "groups": [
+      {"bloon": "Zomg", "count": 18, "start": 0.0, "duration": 0.1},
+      {"bloon": "Bfb", "count": 24, "start": 2.0, "duration": 0.1},
+      {"bloon": "Moab", "count": 48, "start": 8.0, "duration": 0.1}
+    ]},
+    {"round": 138, "groups": [
+      {"bloon": "Ddt", "count": 33, "camo": true, "fortified": true, "start": 0.0, "duration": 40.0},
+      {"bloon": "Ddt", "count": 27, "camo": true, "fortified": true, "start": 7.0, "duration": 33.0},
+      {"bloon": "Ddt", "count": 21, "camo": true, "fortified": true, "start": 14.0, "duration": 26.0},
+      {"bloon": "Ddt", "count": 18, "camo": true, "start": 21.0, "duration": 19.0},
+      {"bloon": "Ddt", "count": 15, "camo": true, "start": 28.0, "duration": 12.0},
+      {"bloon": "Ddt", "count": 12, "camo": true, "start": 35.0, "duration": 5.0}
+    ]},
+    {"round": 139, "groups": [
+      {"bloon": "Moab", "count": 109, "start": 0.0, "duration": 45.0},
+      {"bloon": "Moab", "count": 18, "start": 5.0, "duration": 4.0},
+      {"bloon": "Moab", "count": 18, "fortified": true, "start": 9.0, "duration": 4.0},
+      {"bloon": "Moab", "count": 18, "start": 13.0, "duration": 8.0},
+      {"bloon": "Moab", "count": 18, "fortified": true, "start": 21.0, "duration": 4.0},
+      {"bloon": "Moab", "count": 18, "start": 25.0, "duration": 4.0},
+      {"bloon": "Moab", "count": 18, "fortified": true, "start": 29.0, "duration": 4.0},
+      {"bloon": "Moab", "count": 18, "start": 33.0, "duration": 8.0},
+      {"bloon": "Moab", "count": 18, "fortified": true, "start": 41.0, "duration": 4.0}
+    ]},
+    {"round": 140, "groups": [
+      {"bloon": "Bad", "count": 1, "fortified": true, "start": 0.0, "duration": 1.0},
+      {"bloon": "Bad", "count": 1, "start": 45.0, "duration": 1.0}
+    ]}
+  ]
+}
