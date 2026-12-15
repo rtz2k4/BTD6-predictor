@@ -99,6 +99,8 @@ def run_gui(settings, settings_path: Path, round_sets: list[RoundSet], errors: l
     from PySide6.QtGui import QFont, QIcon, QPainter, QPixmap
     from PySide6.QtWidgets import QApplication, QMenu, QMessageBox, QSystemTrayIcon
 
+    from .autoround import SUPPORTED as AUTO_SUPPORTED
+    from .autoround import AutoRoundTracker, game_window_check
     from .bloons import BLOON_TYPES
     from .hotkeys import SUPPORTED as HOTKEYS_SUPPORTED
     from .hotkeys import GlobalHotkeys
@@ -161,6 +163,11 @@ def run_gui(settings, settings_path: Path, round_sets: list[RoundSet], errors: l
             ct.setCheckable(True)
             ct.setChecked(settings.click_through)
             ct.triggered.connect(window.set_click_through)
+            if window.auto_tracker is not None:
+                auto = tray_menu.addAction("Automatic round (read the game's counter)")
+                auto.setCheckable(True)
+                auto.setChecked(window.auto_round_on)
+                auto.triggered.connect(window.set_auto_round)
             tray_menu.addAction("Reset position", lambda: (window.show_overlay(), window.reset_position()))
             tray_menu.addAction("Shortcuts and help…", window.show_help)
             tray_menu.addSeparator()
@@ -190,8 +197,20 @@ def run_gui(settings, settings_path: Path, round_sets: list[RoundSet], errors: l
         hotkeys.activated.connect(window.handle_action)
     window.refresh()  # the footer shows only hotkeys that are active
 
+    # Optional: follow the round shown on screen (Windows text recognition).
+    tracker = None
+    if AUTO_SUPPORTED:
+        tracker = AutoRoundTracker(
+            game_active=lambda: game_window_check(settings.auto_window_title),
+            covered_by=lambda: window.frameGeometry() if window.isVisible() else None,
+            parent=app,
+        )
+        window.attach_auto_round(tracker)
+
     def quit_app():
         window.flush_settings()
+        if tracker is not None:
+            tracker.close()
         if hotkeys is not None:
             hotkeys.close()
         if tray is not None:
@@ -204,6 +223,8 @@ def run_gui(settings, settings_path: Path, round_sets: list[RoundSet], errors: l
         window.set_click_through(False)  # never start locked with no way to unlock
 
     window.place_initially()
+    if window.auto_round_on:
+        window.move_off_round_counter()
     window.show()
     window.raise_()
 
@@ -218,6 +239,8 @@ def run_gui(settings, settings_path: Path, round_sets: list[RoundSet], errors: l
 
     code = app.exec()
     window.flush_settings()
+    if tracker is not None:
+        tracker.close()
     if hotkeys is not None:
         hotkeys.close()
     return code

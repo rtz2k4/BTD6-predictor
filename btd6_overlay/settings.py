@@ -71,6 +71,12 @@ class Settings:
     click_through: bool = False
     global_hotkeys: bool = True
     hotkeys: dict[str, str] = field(default_factory=lambda: dict(DEFAULT_HOTKEYS))
+    auto_round: bool = False
+    """Follow the round shown on screen (needs ``auto_region``)."""
+    auto_region: list[int] | None = None
+    """The game's round counter: ``[x, y, width, height]`` in screen coordinates."""
+    auto_window_title: str = "BloonsTD6"
+    """Read only while the active window has this title ("" reads always)."""
 
     @classmethod
     def from_dict(cls, raw: Any) -> "Settings":
@@ -101,6 +107,10 @@ class Settings:
         pick("position", lambda v: v is None or (isinstance(v, list) and len(v) == 2 and all(map(is_int, v))))
         pick("click_through", lambda v: isinstance(v, bool))
         pick("global_hotkeys", lambda v: isinstance(v, bool))
+        pick("auto_round", lambda v: isinstance(v, bool))
+        pick("auto_region", lambda v: v is None or (
+            isinstance(v, list) and len(v) == 4 and all(map(is_int, v)) and v[2] >= 4 and v[3] >= 4))
+        pick("auto_window_title", lambda v: isinstance(v, str), str.strip)
         if isinstance(raw.get("hotkeys"), dict):
             for action, seq in raw["hotkeys"].items():
                 if action in DEFAULT_HOTKEYS and isinstance(seq, str):

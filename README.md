@@ -6,13 +6,16 @@ counts, Camo / Regrow / Fortified modifiers, RBE, duration and cash.
 
 ![The overlay on round 63](docs/screenshot.png)
 
-The overlay is **static**: it reads round data from local JSON files, and you
-choose the round. It does not capture the screen, run OCR, read game memory,
-send input to the game or play for you.
+The round data comes from local JSON files. You choose the round, or switch on
+[automatic round](#automatic-round) and the overlay follows the round counter
+on your screen. It never reads game memory, sends input to the game or plays
+for you.
 
 ## Install and run
 
 Requires Python 3.10 or newer (tested with 3.12 and PySide6 6.12 on Windows 10).
+On Windows, `requirements.txt` also installs the small `winrt-*` packages that
+give Python access to Windows' built-in text recognition, used by automatic round.
 
 ```powershell
 python -m venv .venv
@@ -94,6 +97,7 @@ combinations, the help window (F1) says so. To change hotkeys, see
 | `[` / `]` | Less / more opacity |
 | `Ctrl +` / `Ctrl -` / `Ctrl 0` | Bigger / smaller / normal size |
 | `S` | Next round set (Default ↔ ABR) |
+| `A` | Automatic round on / off |
 | `T` | Click-through on / off |
 | `H` | Hide |
 | `F1` | Shortcuts and help |
@@ -105,7 +109,8 @@ combinations, the help window (F1) says so. To change hotkeys, see
 - **Mouse wheel**: change the round. **Ctrl + wheel**: change the opacity.
 - **Double-click** an upcoming round to make it the current round.
 - **Right-click** (or the `≡` button) opens the menu: round set, number of
-  upcoming rounds, opacity, size, click-through, reset position, reload data and help.
+  upcoming rounds, opacity, size, click-through, automatic round, reset position,
+  reload data and help.
 - The **round box** in the header: click it, type a number and press Enter.
 
 **Click-through** makes the overlay ignore the mouse, so clicks go to the game
@@ -114,6 +119,50 @@ underneath. Switch it off with `Ctrl+Alt+End` or the tray icon's menu.
 The **tray icon** (a red bloon) shows or hides the overlay with a left-click and
 has a menu with a right-click. The overlay won't let you hide it or lock it if
 neither the tray icon nor the matching hotkey is available to bring it back.
+
+## Automatic round
+
+Windows only, and off until you switch it on. The overlay reads the round
+counter BTD6 draws on screen (for example `63/100`) and moves to that round by
+itself.
+
+1. Start a game, so the round counter is visible.
+2. Right-click the overlay → **Automatic round** → **Mark the round counter…**
+   (or press `A` the first time). The overlay hides and the screen dims.
+3. Drag a box around the counter, digits and slash included, with a little
+   margin. `Esc` or a right-click cancels.
+4. A preview shows what was read, for example *✓ Read round 63*. Pick **Use
+   this area**, or **Mark again** if the number is wrong or missing.
+
+From then on, while BTD6 is the active window, the overlay copies that box of
+the screen about twice a second and reads it with the text recognition built
+into Windows. The picture stays in memory and is never saved or sent anywhere.
+Nothing is sent to the game.
+
+The pill next to the title shows the state:
+
+| Pill | Meaning |
+|---|---|
+| **AUTO 63** (green) | Reading round 63 |
+| **AUTO ?** (orange) | No round number in the box, or the overlay covers the counter |
+| **AUTO** (grey) | Paused because another window is active |
+| **AUTO !** (red) | Text recognition is not available (hover for the reason) |
+
+Hover over the pill, or open the *Automatic round* menu, for the detailed status.
+
+- **You can still change the round by hand**, for example to look ahead. The
+  overlay moves again only when the game's round changes.
+- **Restarting or a new game** is followed too: a jump to another round needs a
+  few matching reads in a row, the next round needs two, so one misread doesn't
+  move the overlay.
+- **Keep the overlay off the counter.** Windows includes the overlay in the
+  copied picture, so it moves aside when you switch automatic round on and
+  shows *AUTO ?* if you drag it back over the counter.
+- **Mark the counter again** after changing the game's resolution or window
+  size, or moving its window.
+- **Only while BTD6 is active.** Reading pauses whenever the active window's
+  title is not `BloonsTD6`. If your game window has another title, set
+  `auto_window_title` (see [Settings](#settings)); `""` reads all the time.
 
 ## Settings
 
@@ -130,6 +179,9 @@ Settings are saved automatically to `%APPDATA%\btd6-round-overlay\settings.json`
   "scale": 1.0,
   "position": [1500, 24],
   "click_through": false,
+  "auto_round": true,
+  "auto_region": [1060, 18, 150, 40],
+  "auto_window_title": "BloonsTD6",
   "global_hotkeys": true,
   "hotkeys": {
     "toggle_visibility": "Ctrl+Alt+Home",
@@ -142,6 +194,11 @@ Settings are saved automatically to `%APPDATA%\btd6-round-overlay\settings.json`
   }
 }
 ```
+
+`auto_region` is the marked round counter as `[x, y, width, height]` in screen
+pixels, or `null` if none is marked. `auto_window_title` is the window title
+that automatic round waits for, ignoring spaces and case; `""` reads whatever
+window is active.
 
 Hotkeys use Qt's key names (`Ctrl+Alt+F9`, `Ctrl+Shift+K`, `Alt+PgDown` and so on).
 Every hotkey needs Ctrl, Alt or Win, so it can't take over a key you type
@@ -230,20 +287,25 @@ A file with an error is skipped, and a message names the file, round and group.
 ```
 
 The tests cover the data model (every bundled round against the wiki), the
-settings file, the overlay window and the global hotkeys. GUI tests run on Qt's
-offscreen platform, so no windows appear.
+settings file, the overlay window, the global hotkeys and automatic round
+(parsing the counter text, the read filter, and the overlay following a
+simulated game). GUI tests run on Qt's offscreen platform, so no windows
+appear. One test runs Windows' real text recognition on drawn round counters
+in a separate process; it is skipped on other systems.
 
 ```text
 btd6_overlay/
-  app.py        command line, tray icon, wiring
-  overlay.py    the overlay window: header, cards, mouse, keyboard, menu, help
-  widgets.py    painted round cards, bloon chips and icons
-  data.py       round-set loading and validation
-  bloons.py     bloon types, RBE and cash rules
-  hotkeys.py    global hotkeys (Win32 RegisterHotKey)
-  winutil.py    hands focus back to the game after typing a round
-  settings.py   settings file
-  data/         bundled round sets (JSON)
+  app.py           command line, tray icon, wiring
+  overlay.py       the overlay window: header, cards, mouse, keyboard, menu, help
+  widgets.py       painted round cards, bloon chips and icons
+  data.py          round-set loading and validation
+  bloons.py        bloon types, RBE and cash rules
+  autoround.py     automatic round: screen copy, text recognition, read filter
+  autoround_ui.py  marking the round counter: screen picker and preview dialog
+  hotkeys.py       global hotkeys (Win32 RegisterHotKey)
+  winutil.py       active window: focus back to the game, window title
+  settings.py      settings file
+  data/            bundled round sets (JSON)
 tools/fetch_rounds.py   refreshes the data from BloonsWiki
 tests/                  unit and GUI tests, wiki fixtures
 ```

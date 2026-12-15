@@ -8,7 +8,16 @@ from pathlib import Path
 from typing import Callable
 
 from PySide6.QtCore import QPoint, QRect, Qt, QTimer, QUrl, Signal
-from PySide6.QtGui import QAction, QActionGroup, QColor, QDesktopServices, QGuiApplication, QPainter, QPen
+from PySide6.QtGui import (
+    QAction,
+    QActionGroup,
+    QColor,
+    QCursor,
+    QDesktopServices,
+    QGuiApplication,
+    QPainter,
+    QPen,
+)
 from PySide6.QtWidgets import (
     QDialog,
     QHBoxLayout,
@@ -24,6 +33,8 @@ from PySide6.QtWidgets import (
 )
 
 from . import APP_NAME, winutil
+from .autoround import AutoRoundTracker, capture_region
+from .autoround_ui import AutoRoundSetupDialog, RegionPicker
 from .data import RoundSet
 from .settings import (
     HOTKEY_LABELS,
@@ -53,6 +64,7 @@ LOCAL_KEYS = (
     ("[ / ]", "Less / more opacity"),
     ("Ctrl + / Ctrl − / Ctrl 0", "Bigger / smaller / normal size"),
     ("S", "Next round set (Default, ABR, …)"),
+    ("A", "Automatic round on / off"),
     ("T", "Click-through on / off"),
     ("H", "Hide the overlay"),
     ("F1", "This help"),
@@ -117,6 +129,8 @@ class OverlayWindow(QWidget):
         self._wheel_accum = 0
         self._return_focus_to: int | None = None
         self._help: QDialog | None = None
+        self.auto_tracker: AutoRoundTracker | None = None
+        self._picker: RegionPicker | None = None
 
         self._save_timer = QTimer(self, singleShot=True, interval=400)
         self._save_timer.timeout.connect(lambda: self._save(self.settings))
@@ -198,6 +212,9 @@ class OverlayWindow(QWidget):
         header.setSpacing(2)
         self.title = QLabel()
         self.title.setObjectName("title")
+        self.auto_label = QLabel("AUTO")
+        self.auto_label.setObjectName("auto")
+        self.auto_label.hide()
         self.lock_label = QLabel("CLICK-THROUGH")
         self.lock_label.setObjectName("lock")
         self.lock_label.setToolTip("The overlay ignores the mouse. Use the hotkey or the tray menu to unlock it.")
@@ -218,6 +235,7 @@ class OverlayWindow(QWidget):
         self.hide_btn = self._tool_button("–", "Hide (show again with the hotkey or tray icon)", self.hide_overlay)
         self.close_btn = self._tool_button("×", "Quit", self.quit_requested.emit)
         header.addWidget(self.title)
+        header.addWidget(self.auto_label)
         header.addWidget(self.lock_label)
         header.addStretch(1)
         for w in (self.prev_btn, self.round_box, self.next_btn):
@@ -278,6 +296,11 @@ class OverlayWindow(QWidget):
             QLabel#title {{ color: #93a1b0; font-size: {pt(8.5)}; font-weight: 600; }}
             QLabel#lock {{ color: #1b1b1b; background: #d4a72c; border-radius: 3px;
                           font-size: {pt(7)}; font-weight: 700; padding: 0 4px; }}
+            QLabel#auto {{ color: white; background: #455a64; border-radius: 3px;
+                          font-size: {pt(7)}; font-weight: 700; padding: 0 4px; }}
+            QLabel#auto[state="ok"] {{ background: #2e7d32; }}
+            QLabel#auto[state="searching"], QLabel#auto[state="covered"] {{ background: #b26a00; }}
+            QLabel#auto[state="error"] {{ background: #c62828; }}
             QLabel#section {{ color: #93a1b0; font-size: {pt(7.5)}; font-weight: 600; padding-top: {round(2 * s)}px; }}
             QLabel#note {{ color: #c9a227; font-size: {pt(8)}; }}
             QLabel#footer {{ color: #6f7d8c; font-size: {pt(7.5)}; }}
@@ -455,7 +478,131 @@ class OverlayWindow(QWidget):
 
     def resizeEvent(self, e):  # noqa: N802 (Qt API)
         super().resizeEvent(e)
-        QTimer.singleShot(0, self._keep_on_screen)
+        QTimer.singleShot(0, self, self._keep_on_screen)
+
+    # -- automatic round from the screen ----------------------------------------------
+
+    def attach_auto_round(self, tracker: AutoRoundTracker) -> None:
+        """Connect the screen reader; it starts now if it was on when the app last closed."""
+        self.auto_tracker = tracker
+        tracker.round_detected.connect(self._on_auto_round)
+        tracker.status_changed.connect(lambda *_: self._update_auto_label())
+        if self.settings.auto_round and self.settings.auto_region:
+            tracker.start(QRect(*self.settings.auto_region))
+        else:
+            self.settings.auto_round = False
+        self._update_auto_label()
+
+    @property
+    def auto_round_on(self) -> bool:
+        return self.auto_tracker is not None and self.auto_tracker.running
+
+    def set_auto_round(self, on: bool) -> None:
+        if self.auto_tracker is None:
+            return
+        if on and not self.settings.auto_region:
+            self.mark_round_counter()  # turns it on once an area is chosen
+            return
+        self.settings.auto_round = on
+        if on:
+            self.auto_tracker.start(QRect(*self.settings.auto_region))
+            self.move_off_round_counter()
+        else:
+            self.auto_tracker.stop()
+        self._update_auto_label()
+        self._schedule_save()
+
+    def toggle_auto_round(self) -> None:
+        self.set_auto_round(not self.auto_round_on)
+
+    def mark_round_counter(self) -> None:
+        """Let the user drag a box around the game's round counter."""
+        if self.auto_tracker is None or self._picker is not None:
+            return
+        was_visible = self.isVisible()
+        self.hide()  # out of the way of the picker and of the capture
+        screen = QGuiApplication.screenAt(QCursor.pos()) or QGuiApplication.primaryScreen()
+        picker = RegionPicker(screen)
+        picker.picked.connect(lambda rect: QTimer.singleShot(150, self, lambda: self._region_picked(rect, was_visible)))
+        picker.cancelled.connect(lambda: self._after_picker(was_visible))
+        self._picker = picker
+        picker.show()
+        picker.raise_()
+        picker.activateWindow()
+
+    def _after_picker(self, was_visible: bool) -> None:
+        self._picker = None
+        if was_visible:
+            self.show()
+            self.raise_()
+
+    def _region_picked(self, rect: QRect, was_visible: bool) -> None:
+        image = capture_region(rect)  # taken while the overlay is still hidden
+        self._after_picker(was_visible)
+        dialog = AutoRoundSetupDialog(self, self.auto_tracker, image)
+        code = dialog.exec()
+        dialog.deleteLater()
+        if code == QDialog.DialogCode.Accepted:
+            self.settings.auto_region = [rect.x(), rect.y(), rect.width(), rect.height()]
+            self.set_auto_round(True)
+            if dialog.value is not None:
+                self.set_round(dialog.value)
+        elif code == AutoRoundSetupDialog.MARK_AGAIN:
+            QTimer.singleShot(0, self, self.mark_round_counter)
+
+    def move_off_round_counter(self) -> None:
+        """Keep the overlay off the round counter, or it would hide the numbers it reads."""
+        if not self.settings.auto_region:
+            return
+        region = QRect(*self.settings.auto_region)
+        if not self.frameGeometry().intersects(region):
+            return
+        screen = QGuiApplication.screenAt(region.center()) or QGuiApplication.primaryScreen()
+        area = screen.availableGeometry()
+        gap = 12
+        x = max(area.left(), min(region.right() - self.width(), area.right() - self.width()))
+        y = region.bottom() + gap  # below the counter, right edges lined up
+        if y + self.height() > area.bottom():
+            y = region.top() - gap - self.height()  # or above it
+        if y < area.top():  # no room above or below: beside it
+            y = max(area.top(), region.top())
+            x = region.left() - gap - self.width()
+            if x < area.left():
+                x = region.right() + gap
+        self.move(x, y)
+
+    def _on_auto_round(self, number: int) -> None:
+        self.set_round(number)
+        self._update_auto_label()
+
+    def _update_auto_label(self) -> None:
+        tracker = self.auto_tracker
+        if tracker is None or not tracker.running:
+            self.auto_label.hide()
+            return
+        state = tracker.state
+        game_round = tracker.game_round
+        text = {"ok": f"AUTO {game_round}" if game_round else "AUTO", "searching": "AUTO ?",
+                "error": "AUTO !"}.get(state, "AUTO")
+        self.auto_label.setText(text)
+        self.auto_label.setToolTip(self.auto_status_text())
+        self.auto_label.setProperty("state", state)
+        self.auto_label.style().unpolish(self.auto_label)
+        self.auto_label.style().polish(self.auto_label)
+        self.auto_label.show()
+
+    def auto_status_text(self) -> str:
+        tracker = self.auto_tracker
+        if tracker is None:
+            return "Automatic round is only available on Windows."
+        if not tracker.running:
+            if tracker.state == "error":
+                return tracker.detail
+            return "Off" if self.settings.auto_region else "Off: mark the round counter first"
+        detail = tracker.detail or "Starting…"
+        if tracker.game_round is not None and tracker.state != "ok":
+            detail += f" Last round read: {tracker.game_round}."
+        return detail
 
     # -- painting & mouse -------------------------------------------------------
 
@@ -548,6 +695,8 @@ class OverlayWindow(QWidget):
             self.set_opacity(self.settings.opacity - 0.05)
         elif key == K.Key_S:
             self.cycle_round_set()
+        elif key == K.Key_A:
+            self.toggle_auto_round()
         elif key == K.Key_T:
             self.toggle_click_through()
         elif key == K.Key_H:
@@ -607,6 +756,18 @@ class OverlayWindow(QWidget):
     def build_menu(self, parent: QWidget | None = None) -> QMenu:
         menu = QMenu(parent or self)
         menu.addAction("Go to round…", lambda: self.begin_round_entry())
+
+        auto = menu.addMenu("Automatic round")
+        follow = auto.addAction("Follow the game's round counter")
+        follow.setCheckable(True)
+        follow.setChecked(self.auto_round_on)
+        follow.triggered.connect(self.set_auto_round)
+        mark = auto.addAction("Mark the round counter…", self.mark_round_counter)
+        status = auto.addAction(self.auto_status_text())
+        status.setEnabled(False)
+        if self.auto_tracker is None:
+            follow.setEnabled(False)
+            mark.setEnabled(False)
 
         sets = menu.addMenu("Round set")
         group = QActionGroup(sets)
@@ -731,9 +892,20 @@ class OverlayWindow(QWidget):
             <p>RBE counts every hit needed to pop a round, children included. From round 81
             bloons use the game's freeplay rules (Super Ceramics, tougher MOAB-class bloons).
             Cash is the base amount before mode and difficulty changes.</p>
+            <h3>Automatic round</h3>
+            <p>Right-click → <i>Automatic round</i> → <i>Mark the round counter…</i>, then drag a box
+            around the game's counter (for example 63/100). While BTD6 is the active window the
+            overlay reads that box about twice a second with the text recognition built into
+            Windows and moves to the round shown. The picture is never saved or sent anywhere,
+            and the game itself is not touched. You can still change the round by hand: it moves
+            again when the game's round changes.<br>
+            <b>AUTO 63</b> green: reading · <b>AUTO ?</b> orange: no number readable, or the overlay
+            covers the counter · grey: paused while another window is active.<br>
+            Status: {html.escape(self.auto_status_text())}</p>
             <h3>Data</h3>
             <p>Round set <b>{html.escape(rs.name)}</b>: {source}{(' — ' + lic) if lic else ''}.
-            The overlay never reads the game: set the round yourself.</p>
+            Without automatic round, set the round yourself; the round set (Default or ABR)
+            is always your choice.</p>
             {settings_line}
         """
 
